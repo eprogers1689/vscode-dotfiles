@@ -1,8 +1,7 @@
 {
-    "workbench.colorTheme": "Monokai",
     "workbench.colorCustomizations": {
         "tab.activeBorderTop": "#e7e8df",
-        "tab.activeBackground": "#34352f",
+        "tab.activeBackground": "#000000",
         "tab.inactiveBackground": "#272822",
     },
     "workbench.startupEditor": "none",

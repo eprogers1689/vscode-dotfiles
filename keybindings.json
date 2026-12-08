@@ -113,6 +113,11 @@
       "command": "renameFile",
       "when": "explorerViewletVisible && filesExplorerFocus && !inputFocus"
     },
+    // {
+    //   "key": "o",
+    //   "command": "renameFile",
+    //   "when": "explorerViewletVisible && filesExplorerFocus && !inputFocus"
+    // },
     // File Search Helpers
     {
       "key": "enter",
@@ -126,6 +131,16 @@
       "when": "sideBarFocus"
     },
     // Run selected text in terminal
+    {
+        "key": "ctrl+shift+enter",
+        "command": "workbench.action.terminal.runSelectedText",
+        "when": "editorTextFocus && editorHasSelection"
+    },
+    // show hide terminal
+    {
+        "key": "ctrl+escape",
+        "command": "workbench.action.terminal.toggleTerminal"
+    },
     {
         "key": "ctrl+shift+enter",
         "command": "workbench.action.terminal.runSelectedText",
