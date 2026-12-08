@@ -1,27 +1,30 @@
 #!/bin/bash
 
-echo "Checking for vscodevim"
-# check for dependency...
-if ls ${HOME}/.vscode/extensions/vscodevim* 1> /dev/null 2>&1; then
-    echo "Great, you have vscodevim installed. Make sure its also enabled."
-    echo ""
-else
-    echo "You should go install vscodevim, otherwise these dotfiles are pretty useless. Comeback after you've done that..."
-    echo ""
-    echo "https://marketplace.visualstudio.com/items?itemName=vscodevim.vim"
-    exit
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+# install pinned extensions from extensions.txt (publisher.name@version per line)
+if ! command -v code > /dev/null 2>&1; then
+    echo "The 'code' CLI is not on your PATH. In VS Code run: Shell Command: Install 'code' command in PATH"
+    exit 1
 fi
-echo "Checking for goto-previous-buffer"
-# check for dependency...
-if ls ${HOME}/.vscode/extensions/serafeim.goto-previous-buffer* 1> /dev/null 2>&1; then
-    echo "Great, you have go-previous-buffer installed. Make sure its also enabled."
+
+echo "Installing pinned extensions from extensions.txt"
+failed=()
+while IFS= read -r ext || [[ -n "$ext" ]]; do
+    # skip blank lines and comments
+    [[ -z "$ext" || "$ext" == \#* ]] && continue
+    echo "    ${ext}"
+    if ! code --install-extension "$ext" --force > /dev/null 2>&1; then
+        failed+=("$ext")
+    fi
+done < "${script_dir}/extensions.txt"
+
+if (( ${#failed[@]} > 0 )); then
     echo ""
-else
-    echo "You should go install goto-previous-buffer, otherwise these dotfiles are not as good as they could be. Comeback after you've done that, or rip this part out of the install script and do your own thing..."
-    echo ""
-    echo "https://marketplace.visualstudio.com/items?itemName=Serafeim.goto-previous-buffer"
-    exit
+    echo "These extensions failed to install (internal/unpublished, or the pinned version is unavailable):"
+    printf '    %s\n' "${failed[@]}"
 fi
+echo ""
 
 # determine location of settings/keybindings
 if [[ "$OSTYPE" == "linux-gnu"* ]]; then

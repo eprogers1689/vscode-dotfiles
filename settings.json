@@ -415,6 +415,7 @@
     "editor.lineNumbers": "on",
     "editor.renderWhitespace": "all",
     "extensions.ignoreRecommendations": true,
+    "extensions.autoUpdate": false,
     "terminal.integrated.enableMultiLinePasteWarning": false,
     "explorer.confirmDelete": false,
     "[typescript]": {

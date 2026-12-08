@@ -5,10 +5,8 @@ These are dotfiles that approximate my vim/tmux key bindings. Fork and enjoy.
 
 ## Installation
 1. Read through the install script `./install.sh`
-1. Install vscodevim - https://marketplace.visualstudio.com/items?itemName=vscodevim.vim
-1. Install goto-previous-buffer - https://marketplace.visualstudio.com/items?itemName=Serafeim.goto-previous-buffer
-1. Install trailing space - https://marketplace.visualstudio.com/items?itemName=shardulm94.trailing-spaces#show-status-bar-message
-1. Run `bash ./install.sh`
+1. Make sure the `code` CLI is on your PATH (VS Code: `Shell Command: Install 'code' command in PATH`)
+1. Run `bash ./install.sh` - this installs the pinned extensions in `extensions.txt` (vscodevim, goto-previous-buffer, trailing-spaces, etc.), then links settings/keybindings. Extension auto-update is turned off in `settings.json` so versions stay pinned; to update, edit the versions in `extensions.txt` and re-run.
 
 ## Uninstallation
 1. Go to your settings/keybindings`
